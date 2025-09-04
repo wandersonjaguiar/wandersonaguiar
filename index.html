@@ -1,0 +1,1049 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderson J. Aguiar - Psicólogo Clínico</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0eb3f2;
+            --secondary-color: #0c96d1;
+            --light-color: #E8F0FE;
+            --dark-color: #0a7aac;
+            --bg-color: #F8FAFC;
+            --text-color: #333;
+            --white: #ffffff;
+            --shadow: 0 4px 12px rgba(0,0,0,0.1);
+            --transition: all 0.3s ease;
+        }
+       
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+       
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            position: relative;
+            padding-left: 300px; /* Espaço para a sidebar em desktop */
+            transition: var(--transition);
+        }
+       
+        /* Sidebar */
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 300px;
+            height: 100vh;
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            color: var(--white);
+            padding: 20px 0;
+            z-index: 1000;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            transition: var(--transition);
+            overflow-y: auto;
+        }
+       
+        .sidebar-header {
+            text-align: center;
+            padding: 0 20px 20px;
+            border-bottom: 1px solid rgba(232, 240, 254, 0.2);
+            margin-bottom: 20px;
+        }
+       
+        .sidebar-logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+       
+        .sidebar-slogan {
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--light-color);
+            margin-bottom: 15px;
+        }
+       
+        .sidebar-telefone {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--light-color);
+        }
+       
+        .sidebar-menu {
+            padding: 0 20px;
+        }
+       
+        .sidebar-menu ul {
+            list-style: none;
+        }
+       
+        .sidebar-menu li {
+            margin-bottom: 5px;
+        }
+       
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            color: var(--light-color);
+            text-decoration: none;
+            padding: 12px 15px;
+            border-radius: 8px;
+            transition: var(--transition);
+            font-size: 0.95rem;
+        }
+       
+        .sidebar-menu a:hover, .sidebar-menu a.active {
+            background-color: rgba(232, 240, 254, 0.1);
+            color: var(--white);
+            transform: translateX(5px);
+        }
+       
+        .sidebar-menu i {
+            width: 20px;
+            text-align: center;
+            font-size: 1.1rem;
+        }
+       
+
+        .sidebar-toggle {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 1100;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            display: none;
+        }
+       
+        .sidebar-toggle:hover {
+            background-color: var(--secondary-color);
+            transform: scale(1.1);
+        }
+       
+        /* Main Content */
+        .main-content {
+            min-height: 100vh;
+            padding-left: 0px;
+        }
+       
+        header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            color: var(--white);
+            padding: 20px 0;
+            text-align: center;
+            box-shadow: var(--shadow);
+            position: relative;
+            width: 100%;
+            display: none;
+        }
+       
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.3);
+        }
+       
+        .slogan {
+            font-style: italic;
+            font-size: 1rem;
+            margin-bottom: 5px;
+            color: var(--light-color);
+        }
+       
+        .telefone-header {
+            font-size: 1rem;
+            font-weight: bold;
+            color: var(--light-color);
+            margin-top: 10px;
+        }
+       
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 25px;
+        }
+       
+        .hero {
+            background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('https://images.unsplash.com/photo-1599658880436-444c5a6f90ec?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 450px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            text-align: center;
+            margin-bottom: 40px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+       
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, rgba(14, 179, 242, 0.3) 0%, rgba(12, 150, 209, 0.3) 100%);
+            z-index: 1;
+        }
+       
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+       
+        .hero-content h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.5);
+            color: var(--white);
+            font-weight: 700;
+        }
+       
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+        }
+       
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 12px 25px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            letter-spacing: 0.5px;
+        }
+       
+        .btn:hover {
+            background-color: transparent;
+            border-color: var(--white);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+       
+        section {
+            margin-bottom: 50px;
+            scroll-margin-top: 20px;
+        }
+       
+        h2 {
+            color: var(--primary-color);
+            margin-bottom: 25px;
+            padding-bottom: 10px;
+            text-align: center;
+            font-size: 2rem;
+            position: relative;
+            font-weight: 700;
+        }
+       
+        h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 3px;
+        }
+       
+        .about, .services, .specialties, .hours, .location {
+            background-color: var(--white);
+            padding: 35px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 40px;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+       
+        .about:hover, .services:hover, .specialties:hover, .hours:hover, .location:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+       
+        .service-grid, .specialty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 25px;
+        }
+       
+        .service-card, .specialty-card {
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow: hidden;
+            transition: var(--transition);
+            background: var(--white);
+            box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+        }
+       
+        .service-card:hover, .specialty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+       
+        .service-img, .specialty-img {
+            height: 220px;
+            background-color: #f5f5f5;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.5s;
+        }
+       
+        .service-card:hover .service-img, .specialty-card:hover .specialty-img {
+            transform: scale(1.05);
+        }
+       
+        .service-info, .specialty-info {
+            padding: 20px;
+        }
+       
+        .service-info h3, .specialty-info h3 {
+            margin-bottom: 12px;
+            color: var(--primary-color);
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+       
+        .service-info p, .specialty-info p {
+            color: #666;
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+       
+        /* Tabela de horários */
+        .hours-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 25px auto;
+            max-width: 500px;
+        }
+       
+        .hours-table tr {
+            transition: background-color 0.3s;
+        }
+       
+        .hours-table tr:hover {
+            background-color: var(--light-color);
+        }
+       
+        .hours-table td {
+            padding: 15px 20px;
+            text-align: center;
+            border-bottom: 1px solid #eee;
+            font-size: 1.05rem;
+        }
+       
+        .hours-table tr:first-child td {
+            border-top: 1px solid #eee;
+        }
+       
+        .hours-table td:first-child {
+            font-weight: 500;
+            color: var(--primary-color);
+        }
+       
+        .map-container {
+            height: 450px;
+            margin-top: 25px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border: 1px solid #eee;
+        }
+       
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+       
+        footer {
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 40px 0 20px;
+            margin-top: 60px;
+        }
+       
+        .footer-content {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+       
+        .footer-section {
+            flex: 1;
+            min-width: 250px;
+            margin: 15px;
+            text-align: left;
+        }
+       
+        .footer-section h3 {
+            color: var(--light-color);
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+       
+        .footer-section h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--light-color);
+        }
+       
+        .footer-section p, .footer-section a {
+            color: var(--light-color);
+            margin-bottom: 12px;
+            display: block;
+            text-decoration: none;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+       
+        .footer-section a:hover {
+            color: var(--white);
+            padding-left: 5px;
+        }
+       
+        .copyright {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(232, 240, 254, 0.2);
+            color: var(--light-color);
+            font-size: 0.9rem;
+        }
+       
+        /* WhatsApp Float Button */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 30px; /* Alterado: abaixei o botão */
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: var(--transition);
+            text-decoration: none;
+            animation: pulse 2s infinite;
+        }
+       
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+            animation: none;
+        }
+        
+        /* Instagram Float Button */
+        .instagram-float {
+            position: fixed;
+            bottom: 110px; /* Alterado: abaixei o botão */
+            right: 30px;
+            background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+            z-index: 100;
+            transition: var(--transition);
+            text-decoration: none;
+        }
+       
+        .instagram-float:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        }
+        
+        /* Pulsing animation for WhatsApp button */
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            }
+            50% {
+                transform: scale(1.1);
+                box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+            }
+            100% {
+                transform: scale(1);
+                box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);
+            }
+        }
+        
+        /* WhatsApp text label */
+        .whatsapp-label {
+            position: fixed;
+            bottom: 0px; /* Alterado: ajustei a posição do label */
+            right: 30px;
+            background-color: #25D366;
+            color: white;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .whatsapp-float:hover + .whatsapp-label {
+            opacity: 1;
+        }
+       
+        /* --- Responsividade --- */
+        @media (max-width: 1200px) {
+            body {
+                padding-left: 0;
+            }
+       
+            .sidebar {
+                transform: translateX(-100%);
+                width: 280px;
+                top: 0;
+                z-index: 1000;
+                height: 100%;
+            }
+       
+            .sidebar.active {
+                transform: translateX(0);
+            }
+       
+            .sidebar-toggle {
+                display: flex;
+                top: 20px;
+                left: 20px;
+                z-index: 1100;
+            }
+       
+            header {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+                padding-top: 80px; /* Adiciona espaço para não tampar o título */
+            }
+            
+            .logo {
+                margin-top: 10px;
+            }
+        }
+       
+        @media (max-width: 992px) {
+            .hero {
+                height: 400px;
+            }
+       
+            .hero-content h2 {
+                font-size: 2.4rem;
+            }
+       
+            .service-grid, .specialty-grid {
+                grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            }
+        }
+       
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+       
+            .hero {
+                height: 350px;
+            }
+       
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+       
+            .hero-content p {
+                font-size: 1rem;
+            }
+       
+            .about, .services, .specialties, .hours, .location {
+                padding: 25px;
+            }
+       
+            .service-grid, .specialty-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            /* Ajuste para botões flutuantes em mobile */
+            .whatsapp-float, .instagram-float {
+                width: 50px;
+                height: 50px;
+                font-size: 1.5rem;
+                bottom: 20px; /* Alterado: abaixei os botões em mobile */
+                right: 20px;
+            }
+            
+            .instagram-float {
+                bottom: 85px; /* Alterado: abaixei os botões em mobile */
+            }
+            
+            .whatsapp-label {
+                bottom: -10px; /* Alterado: ajustei a posição do label em mobile */
+                right: 20px;
+                font-size: 0.7rem;
+            }
+       
+            /* Ajuste para a tabela de horários em mobile */
+            .hours-table td {
+                padding: 10px 5px;
+                font-size: 0.95rem;
+                white-space: nowrap;
+            }
+       
+            .footer-section {
+                text-align: left;
+            }
+       
+            .footer-section h3::after {
+                left: 0;
+                transform: translateX(0);
+            }
+        }
+       
+        @media (max-width: 576px) {
+            .logo {
+                font-size: 1.8rem;
+            }
+       
+            .hero {
+                height: 300px;
+                margin-bottom: 25px;
+            }
+       
+            .hero-content h2 {
+                font-size: 1.8rem;
+                margin-bottom: 15px;
+            }
+       
+            .btn {
+                padding: 10px 20px;
+                font-size: 0.95rem;
+            }
+       
+            h2 {
+                font-size: 1.7rem;
+            }
+       
+            .service-grid, .specialty-grid {
+                grid-template-columns: 1fr;
+            }
+       
+            .map-container {
+                height: 350px;
+            }
+            
+            /* Ajuste para botões flutuantes em telas pequenas */
+            .whatsapp-float, .instagram-float {
+                width: 45px;
+                height: 45px;
+                font-size: 1.3rem;
+                bottom: 15px; /* Alterado: abaixei os botões em telas pequenas */
+                right: 15px;
+            }
+            
+            .instagram-float {
+                bottom: 75px; /* Alterado: abaixei os botões em telas pequenas */
+            }
+            
+            .whatsapp-label {
+                bottom: -15px; /* Alterado: ajustei a posição do label em telas pequenas */
+                right: 15px;
+                font-size: 0.65rem;
+            }
+       
+            .footer-section {
+                min-width: 100%;
+                text-align: left;
+            }
+       
+            .footer-section h3::after {
+                left: 0;
+                transform: translateX(0);
+            }
+            
+            /* Ajustes adicionais para a tabela de horários em telas muito pequenas */
+            .hours-table {
+                width: 100%;
+                max-width: 100%;
+            }
+           
+            .hours-table td {
+                padding: 8px 5px;
+                font-size: 0.9rem;
+                display: block;
+                text-align: center;
+                border-bottom: none;
+            }
+           
+            .hours-table tr:first-child td {
+                border-top: none;
+                padding-top: 12px;
+            }
+           
+            .hours-table tr:last-child td {
+                padding-bottom: 12px;
+            }
+           
+            .hours-table tr {
+                border-bottom: 1px solid #eee;
+                display: block;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="sidebar-logo"><br>Wanderson J. Aguiar</div>
+            <div class="sidebar-slogan">Psicólogo Clínico - CRP: 16/09770</div>
+            <div class="sidebar-telefone">
+                <i class="fas fa-phone"></i>
+                <span>27992866144</span>
+            </div>
+        </div>
+       
+        <nav class="sidebar-menu">
+            <ul>
+                <li><a href="#home" class="active"><i class="fas fa-home"></i> Início</a></li>
+                <li><a href="#services"><i class="fas fa-user-md"></i> Serviços</a></li>
+                <li><a href="#specialties"><i class="fas fa-brain"></i> Especialidades</a></li>
+                <li><a href="#about"><i class="fas fa-info-circle"></i> Sobre Mim</a></li>
+                <li><a href="#hours"><i class="fas fa-clock"></i> Horários</a></li>
+                <li><a href="#location"><i class="fas fa-map-marker-alt"></i> Localização</a></li>
+            </ul>
+        </nav>
+    </div>
+   
+    <button class="sidebar-toggle">
+        <i class="fas fa-bars"></i>
+    </button>
+   
+    <div class="main-content">
+        <header>
+            <div class="container">
+                <div class="logo">Wanderson J. Aguiar</div>
+                <div class="slogan">Psicólogo Clínico - CRP: 16/09770</div>
+                <div class="telefone-header">27992866144</div>
+            </div>
+        </header>
+       
+        <div class="container">
+            <section id="home" class="hero" style="background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.4)), url('imagens/1.jpg');">
+                <div class="hero-content">
+                    <h1 style="color: white;">Cuidando da sua saúde mental</h1>
+                    <p>Atendimento psicológico especializado para ajudar você a superar desafios e encontrar bem-estar</p>
+                    <a href="#services" class="btn">Conheça Meus Serviços</a>
+                </div>
+            </section>
+            <section id="services" class="services">
+                <h2>Meus Serviços</h2>
+                <div class="service-grid">
+                    <div class="service-card">
+                        <div class="service-img" style="background-image: url('imagens/2.jpg');"></div>
+                        <div class="service-info">
+                            <h3>Psicoterapia Individual</h3>
+                            <p>Atendimento personalized para adultos que buscam autoconhecimento e desenvolvimento pessoal.</p>
+                        </div>
+                    </div>
+                   
+                    <div class="service-card">
+                        <div class="service-img" style="background-image: url('imagens/3.jpg');"></div>
+                        <div class="service-info">
+                            <h3>Terapia de Casal</h3>
+                            <p>Espaço para resolução de conflitos e fortalecimento do vínculo afetivo entre parceiros.</p>
+                        </div>
+                    </div>
+                   
+                    <div class="service-card">
+                        <div class="service-img" style="background-image: url('imagens/4.jpg');"></div>
+                        <div class="service-info">
+                            <h3>Terapia Online</h3>
+                            <p>Atendimento remotamente com toda a qualidade e sigilo para sua conveniência e segurança.</p>
+                        </div>
+                    </div>
+                   
+                    <div class="service-card">
+                        <div class="service-img" style="background-image: url('imagens/5.jpg');"></div>
+                        <div class="service-info">
+                            <h3>Orientação Profissional</h3>
+                            <p>Auxílio no processo de escolha e planejamento de carreira com técnicas especializadas.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+           
+            <section id="specialties" class="specialties">
+                <h2>Especialidades</h2>
+                <div class="specialty-grid">
+                    <div class="specialty-card">
+                        <div class="specialty-img" style="background-image: url('imagens/6.jpg');"></div>
+                        <div class="specialty-info">
+                            <h3>Ansiedade e Estresse</h3>
+                            <p>Tratamento especializado para transtornos de ansiedade, síndrome do pânico e estresse crônico.</p>
+                        </div>
+                    </div>
+                   
+                    <div class="specialty-card">
+                        <div class="specialty-img" style="background-image: url('imagens/7.jpeg');"></div>
+                        <div class="specialty-info">
+                            <h3>Depressão</h3>
+                            <p>Acompanhamento psicológico para tratamento da depressão и distúrbios do humor.</p>
+                        </div>
+                    </div>
+                   
+                    <div class="specialty-card">
+                        <div class="specialty-img" style="background-image: url('imagens/8.jpg');"></div>
+                        <div class="specialty-info">
+                            <h3>Relacionamentos</h3>
+                            <p>Terapia focada em questões conjugais, familiares e dificuldades interpessoais.</p>
+                        </div>
+                    </div>
+                   
+                    <div class="specialty-card">
+                        <div class="specialty-img" style="background-image: url('imagens/9.jpg');"></div>
+                        <div class="specialty-info">
+                            <h3>Autoestima e Autoconhecimento</h3>
+                            <p>Desenvolvimento pessoal, autoconhecimento e fortalecimento da autoestima.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+           
+            <section id="about" class="about">
+                <h2>Sobre Mim</h2>
+                <p>Sou Wanderson José de Aguiar, psicólogo clínico formado pela Faculdade Pitágoras, com pós-graduação em Psicologia Clínica e especialização em Transtornos Mentais de Crianças e Adolescentes e Psicogerontologia. Atuo há mais de 8 anos ajudando pessoas a superarem desafios emocionais e encontrarem bem-estar mental.</p>
+                <p>Minha abordagem é centrada no paciente, criando um espaço seguro e acolhedor para que possamos trabalhar juntos em direção aos seus objetivos terapêuticos. Acredito que cada pessoa é única e merece um tratamento personalizado e respeitoso.</p>
+                <p>Meu compromisso é oferecer um atendimento ético, profissional e humanizado, utilizando técnicas baseadas em evidências científicas para garantir os melhores resultados.</p>
+                <div style="text-align: center; margin-top: 30px;">
+                    <img src="imagens/10.png" alt="Consultório - Espaço de atendimento" style="max-width: 100%; border-radius: 10px; box-shadow: 0 5px 15px rgba(0,0,0,0.1);">
+                </div>
+            </section>
+           
+            <section id="hours" class="hours">
+                <h2>Horário de Atendimento</h2>
+                <table class="hours-table">
+                    <tr>
+                        <td>Segunda a Sexta</td>
+                        <td>08:00 – 19:00</td>
+                    </tr>
+                    <tr>
+                        <td>Sábado</td>
+                        <td>09:00 – 14:00</td>
+                    </tr>
+                    <tr>
+                        <td>Domingo</td>
+                        <td>Fechado</td>
+                    </tr>
+                </table>
+                <p style="text-align: center; margin-top: 20px;">* Horários flexíveis mediante agendamento prévio</p>
+            </section>
+           
+            <section id="location" class="location">
+                <h2>Localização</h2>
+                <p>Meu consultório está localizado na Avenida Central, 123 – Centro, Vitória – ES, CEP 29000-000</p>
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3741.775094929282!2d-40.29556372472074!3d-20.32120935110554!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xb81811feee8c4d%3A0xe3f9f1040bbd9d53!2sRua%20Get%C3%BAlio%20Vargas%2C%20299%20-%20Centro%2C%20Guarapari%20-%20ES%2C%2029200-915!5e0!3m2!1spt-BR!2sbr!4v1716830591936!5m2!1spt-BR!2sbr" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </section>
+        </div>
+       
+        <footer>
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Wanderson J. Aguiar</h3>
+                    <p>Psicólogo Clínico - CRP: 16/09770</p>
+                    <div style="margin-top: 20px;">
+                        <a href="#"><i class="fab fa-facebook" style="margin-right: 10px;"></i> Facebook</a>
+                        <a href="https://www.instagram.com/wanderson_reall/"><i class="fab fa-instagram" style="margin-right: 10px;"></i> Instagram</a>
+                        <a href="#"><i class="fab fa-linkedin" style="margin-right: 10px;"></i> LinkedIn</a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h3>Contato</h3>
+                    <p><i class="fas fa-map-marker-alt" style="margin-right: 10px;"></i> Avenida Central, 123 - Centro</p>
+                    <p>Vitória - ES</p>
+                    <p>CEP: 29000-000</p>
+                    <p><i class="fas fa-phone" style="margin-right: 10px;"></i> 27992866144</p>
+                    <p><i class="fas fa-envelope" style="margin-right: 10px;"></i> contato@wandersonaguiar.com.br</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>Wanderson J. Aguiar © 2015 a <span id="ano-atual"></span></p>
+                <p>Todos os direitos reservados</p>
+                Guara Business Technologies
+            </div>
+        </footer>
+    </div>
+   
+    <a href="https://www.instagram.com/wanderson_reall/" class="instagram-float" target="_blank">
+        <i class="fab fa-instagram"></i>
+    </a>
+    
+    <a href="https://wa.me/5527992866144" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    <span class="whatsapp-label">Agende agora</span>
+    
+    <script>
+        // Smooth scroll to section
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+               
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+               
+                if (targetElement) {
+                    // Atualiza menu ativo
+                    document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                        link.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                   
+                    // Scroll suave
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 20,
+                        behavior: 'smooth'
+                    });
+                   
+                    // Fecha o sidebar em mobile
+                    if (window.innerWidth <= 1200) {
+                        document.querySelector('.sidebar').classList.remove('active');
+                    }
+                }
+            });
+        });
+       
+        // Ano atual no footer
+        document.addEventListener('DOMContentLoaded', function() {
+            const year = new Date().getFullYear();
+            document.getElementById("ano-atual").textContent = year;
+           
+            // Verifica o tamanho da tela ao carregar
+            checkScreenSize();
+           
+            // Ativa menu conforme scroll
+            window.addEventListener('scroll', function() {
+                const sections = document.querySelectorAll('section');
+                let current = '';
+               
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    if (pageYOffset >= (sectionTop - 100)) {
+                        current = section.getAttribute('id');
+                    }
+                });
+               
+                document.querySelectorAll('.sidebar-menu a').forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === `#${current}`) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Lógica para o sidebar toggle
+            const sidebarToggle = document.querySelector('.sidebar-toggle');
+            const sidebar = document.querySelector('.sidebar');
+            
+            sidebarToggle.addEventListener('click', (e) => {
+                e.stopPropagation();
+                sidebar.classList.toggle('active');
+            });
+            
+            // Fecha a sidebar se clicar fora dela em dispositivos móveis
+            document.addEventListener('click', (event) => {
+                if (window.innerWidth <= 1200 && sidebar.classList.contains('active')) {
+                    if (!sidebar.contains(event.target) && event.target !== sidebarToggle) {
+                        sidebar.classList.remove('active');
+                    }
+                }
+            });
+            
+            // Verifica o tamanho da tela quando redimensionada
+            window.addEventListener('resize', checkScreenSize);
+        });
+        
+        // Função para verificar o tamanho da tela e ajustar elementos
+        function checkScreenSize() {
+            const sidebar = document.querySelector('.sidebar');
+            const header = document.querySelector('header');
+           
+            if (window.innerWidth <= 1200) {
+                // Modo mobile
+                document.body.style.paddingLeft = '0';
+                sidebar.classList.remove('active');
+                header.style.display = 'block';
+            } else {
+                // Modo desktop
+                document.body.style.paddingLeft = '300px';
+                sidebar.classList.add('active');
+                header.style.display = 'none';
+            }
+        }
+    </script>
+</body>
+</html>
